@@ -23,7 +23,7 @@ from lustitelskadb import model
 from lustitelskadb.model import DBSession
 
 import lustitelskadb.lib.forms as appforms
-from lustitelskadb.lib.utils import assemble_game_scoresheet, assemble_warmergame_scoresheet
+from lustitelskadb.lib.utils import assemble_game_scoresheet, assemble_warmergame_scoresheet, parse_guesswords_result
 
 from pathlib import Path
 from datetime import datetime, date, time, timedelta

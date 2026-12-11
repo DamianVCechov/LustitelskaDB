@@ -62,7 +62,7 @@ from lustitelskadb.lib.injects import (
 )
 from lustitelskadb.lib.utils import (
     assemble_game_scoresheet, assemble_warmergame_scoresheet, today_game_no, today_warmergame_date,
-    user_rank_hours_offset, image_to_webp
+    user_rank_hours_offset, image_to_webp, parse_guesswords_result
 )
 
 __all__ = ['RootController']
