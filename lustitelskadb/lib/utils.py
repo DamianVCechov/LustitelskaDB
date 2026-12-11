@@ -111,7 +111,7 @@ def parse_guesswords_result(sp_result):
         elif s.find('#krok') != -1:
             parsed_vals['step'] = int(s.lstrip('#krok')) if s.lstrip(
                 '#krok').isdigit() else None
-        elif s == "Čas:":
+        elif s == u"Čas:":
             tr = i
 
     # Parse time from 1st row (minutes) and 2nd row (seconds) after row "Čas:"
