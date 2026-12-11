@@ -580,24 +580,7 @@ class RootController(BaseController):
     @validate(form=appforms.ResultForm(), error_handler=newresult)
     def save_result(self, **kw):
         """Save result."""
-        parsed_vals = {
-            'game_no': None,
-            'step': None,
-            'time': None
-        }
-        sp_result = kw.get('game_result', '').split()
-        for s in sp_result:
-            if s.find('#den') != -1:
-                parsed_vals['game_no'] = int(s.lstrip('#den')) if s.lstrip('#den').isdigit() else None
-            elif s.find('#krok') != -1:
-                parsed_vals['step'] = int(s.lstrip('#krok')) if s.lstrip('#krok').isdigit() else None
-        if sp_result[-2].endswith('min') and sp_result[-1].endswith('s'):
-            parsed_vals['time'] = int(sp_result[-2].rstrip('min')) * 60 + int(sp_result[-1].rstrip('s')) if sp_result[-2].rstrip('min').isdigit() and sp_result[-1].rstrip('s').isdigit() else None
-
-        # Unicorns has no time in result
-        if parsed_vals['step'] == 1 and parsed_vals['time'] == None:
-            parsed_vals['time'] == 0
-
+        parsed_vals = parse_guesswords_result(kw.get('game_result', '').split())
         if parsed_vals['game_no'] != today_game_no():
             flash(_("This result can't be saved, because isn't for actually ongoing game!"), 'error')
             redirect('/')

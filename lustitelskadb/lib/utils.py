@@ -41,7 +41,9 @@ def decode(obj, code):
 
 
 __all__ = (
-    'assemble_game_scoresheet', 'assemble_warmergame_scoresheet', 'today_game_no', 'today_warmergame_date',
+    'parse_guesswords_result',
+    'assemble_game_scoresheet', 'assemble_warmergame_scoresheet',
+    'today_game_no', 'today_warmergame_date',
     'user_rank_hours_offset', 'image_to_webp'
 )
 
@@ -90,6 +92,38 @@ def image_to_webp(upload, quality=85, lossless=False, method=4):
     upload.file.seek(0)
 
     return output
+
+
+def parse_guesswords_result(sp_result):
+    """Parse Guess Words result."""
+    parsed_vals = {
+        'game_no': None,
+        'step': None,
+        'time': None
+    }
+    tr = None
+
+    # Find day number, step and time
+    for i, s in enumerate(sp_result):
+        if s.find('#den') != -1:
+            parsed_vals['game_no'] = int(s.lstrip('#den')) if s.lstrip(
+                '#den').isdigit() else None
+        elif s.find('#krok') != -1:
+            parsed_vals['step'] = int(s.lstrip('#krok')) if s.lstrip(
+                '#krok').isdigit() else None
+        elif s == "Čas:":
+            tr = i
+
+    # Parse time from 1st row (minutes) and 2nd row (seconds) after row "Čas:"
+    if tr is not None and len(sp_result) >= tr+2 and sp_result[tr+1].endswith('min') and sp_result[tr+2].endswith('s'):
+        parsed_vals['time'] = int(sp_result[tr+1].rstrip('min')) * 60 + int(sp_result[tr+2].rstrip(
+            's')) if sp_result[tr+1].rstrip('min').isdigit() and sp_result[tr+2].rstrip('s').isdigit() else None
+
+    # Unicorns has no time in result
+    if parsed_vals['step'] == 1 and parsed_vals['time'] == None:
+        parsed_vals['time'] = 0
+
+    return parsed_vals
 
 
 def assemble_game_scoresheet(game_no, dbflush=True):
